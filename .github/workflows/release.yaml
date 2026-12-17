@@ -74,7 +74,9 @@ jobs:
         curl -sSL https://install.python-poetry.org | python3 - --version 1.8.2
         poetry config virtualenvs.create false
         poetry install --no-dev
-        poetry publish --build -u __token__ -p ${{ secrets.PYPI_PROJECT_TOKEN }}
+        poetry build
+        python3 scripts/check_package_files.py dist/*
+        poetry publish -u __token__ -p ${{ secrets.PYPI_PROJECT_TOKEN }}
 
 
     - name: Release Docker CLI

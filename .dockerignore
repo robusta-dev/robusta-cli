@@ -1,0 +1,7 @@
+# Only the paths the Dockerfile copies.
+*
+!pyproject.toml
+!poetry.lock
+!robusta_cli/
+**/__pycache__
+**/*.pyc
