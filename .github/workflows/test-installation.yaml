@@ -6,9 +6,9 @@ jobs:
     build_package:
       runs-on: ubuntu-latest
       steps:
-        - uses: actions/checkout@v2
+        - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
         - name: Set up Python
-          uses: actions/setup-python@v2
+          uses: actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e # v2.3.4
           with:
             python-version: 3.12
         - name: Build and install package
@@ -17,7 +17,7 @@ jobs:
             poetry build
             pip3 install ./dist/robusta_cli-0.0.0-py3-none-any.whl
         - name: Upload robusta package artifact
-          uses: actions/upload-artifact@v4
+          uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
           with:
             name: robusta-pkg
             path: dist/robusta_cli-0.0.0-py3-none-any.whl
@@ -35,11 +35,11 @@ jobs:
 
       steps:
         - name: Set up Python ${{ matrix.python-version }}
-          uses: actions/setup-python@v2
+          uses: actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e # v2.3.4
           with:
             python-version: ${{ matrix.python-version }}
         - name: Download robusta-pkg
-          uses: actions/download-artifact@v4
+          uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
           with:
             name: robusta-pkg
         - name: Install and test robusta cli
