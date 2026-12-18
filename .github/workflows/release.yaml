@@ -45,7 +45,7 @@ jobs:
 
     - name: Update package version
       run: |
-        sed -i 's/0.0.0/${{env.RELEASE_VER}}/g' robusta_cli/_version.py pyproject.toml
+        sed -i "s/0.0.0/${RELEASE_VER}/g" robusta_cli/_version.py pyproject.toml
 
     # Set up the buildx to run build for multiple platforms
     - name: Set up QEMU
@@ -64,28 +64,34 @@ jobs:
       with:
         python-version: 3.12
 
-    - name: Install dependencies
+    # Poetry gets its own environment, with a bin directory that holds only poetry
+    - name: Install Poetry
       run: |
-        python -m pip install --upgrade pip
-        pip install twine # TODO is twine needed?
+        python -m venv "$RUNNER_TEMP/poetry"
+        "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes --only-binary :all: -r .github/release-requirements.txt
+        mkdir "$RUNNER_TEMP/poetry-bin"
+        ln -s "$RUNNER_TEMP/poetry/bin/poetry" "$RUNNER_TEMP/poetry-bin/poetry"
+        echo "$RUNNER_TEMP/poetry-bin" >> "$GITHUB_PATH"
 
     - name: Prepare pypi dist
       run: |
-        curl -sSL https://install.python-poetry.org | python3 - --version 1.8.2
         poetry config virtualenvs.create false
         poetry install --no-dev
         poetry build
         python3 scripts/check_package_files.py dist/*
-        poetry publish -u __token__ -p ${{ secrets.PYPI_PROJECT_TOKEN }}
 
+    - name: Publish to PyPI
+      env:
+        POETRY_PYPI_TOKEN_PYPI: ${{ secrets.PYPI_PROJECT_TOKEN }}
+      run: poetry publish
 
     - name: Release Docker CLI
       if: "!github.event.release.prerelease"
       run: |-
         docker buildx build \
         --platform linux/arm64,linux/amd64 \
-        --tag us-central1-docker.pkg.dev/genuine-flight-317411/devel/robusta-cli:${{env.RELEASE_VER}} \
-        --tag robustadev/robusta-cli:${{env.RELEASE_VER}} \
+        --tag "us-central1-docker.pkg.dev/genuine-flight-317411/devel/robusta-cli:${RELEASE_VER}" \
+        --tag "robustadev/robusta-cli:${RELEASE_VER}" \
         --tag us-central1-docker.pkg.dev/genuine-flight-317411/devel/robusta-cli \
         --push \
         --file Dockerfile \
@@ -96,7 +102,7 @@ jobs:
       run: |-
         docker buildx build \
         --platform linux/arm64,linux/amd64 \
-        --tag us-central1-docker.pkg.dev/genuine-flight-317411/devel/robusta-cli:${{env.RELEASE_VER}} \
+        --tag "us-central1-docker.pkg.dev/genuine-flight-317411/devel/robusta-cli:${RELEASE_VER}" \
         --push \
         --file Dockerfile \
         .

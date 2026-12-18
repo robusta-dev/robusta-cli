@@ -13,8 +13,9 @@ jobs:
             python-version: 3.12
         - name: Build and install package
           run: |
-            curl -sSL https://install.python-poetry.org | python3 - --version 1.8.5
-            poetry build
+            python -m venv "$RUNNER_TEMP/poetry"
+            "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes --only-binary :all: -r .github/release-requirements.txt
+            "$RUNNER_TEMP/poetry/bin/poetry" build
             pip3 install ./dist/robusta_cli-0.0.0-py3-none-any.whl
         - name: Upload robusta package artifact
           uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
