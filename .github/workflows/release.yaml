@@ -68,7 +68,7 @@ jobs:
     - name: Install Poetry
       run: |
         python -m venv "$RUNNER_TEMP/poetry"
-        "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes -r .github/release-requirements.txt
+        "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes --only-binary :all: -r .github/release-requirements.txt
         mkdir "$RUNNER_TEMP/poetry-bin"
         ln -s "$RUNNER_TEMP/poetry/bin/poetry" "$RUNNER_TEMP/poetry-bin/poetry"
         echo "$RUNNER_TEMP/poetry-bin" >> "$GITHUB_PATH"

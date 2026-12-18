@@ -14,7 +14,7 @@ jobs:
         - name: Build and install package
           run: |
             python -m venv "$RUNNER_TEMP/poetry"
-            "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes -r .github/release-requirements.txt
+            "$RUNNER_TEMP/poetry/bin/pip" install --require-hashes --only-binary :all: -r .github/release-requirements.txt
             "$RUNNER_TEMP/poetry/bin/poetry" build
             pip3 install ./dist/robusta_cli-0.0.0-py3-none-any.whl
         - name: Upload robusta package artifact
