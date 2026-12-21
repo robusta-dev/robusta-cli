@@ -21,8 +21,14 @@ jobs:
     - name: Checkout
       uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-    - name: Get release version
-      run: echo "$RELEASE_VER"
+    # The version is used in file contents and image tags, so only version-shaped tags continue
+    - name: Check release version
+      run: |
+        if [[ ! "$RELEASE_VER" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?([-.][0-9A-Za-z]+)*$ ]] || (( ${#RELEASE_VER} > 64 )); then
+          echo "::error::Release tag is not a version (expected forms: 1.4, 1.4.0, 1.4-alpha.1)"
+          exit 1
+        fi
+        echo "Release version: $RELEASE_VER"
 
     - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
       with:
