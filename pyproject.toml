@@ -4,6 +4,7 @@ version = "0.0.0"
 description = ""
 authors = ["Natan Yellin <aantn@users.noreply.github.com>"]
 readme = "README.md"
+requires-poetry = ">=2.4.0"  # older versions ignore min-release-age in poetry.toml
 
 [tool.poetry.scripts]
 robusta = "robusta_cli.main:app"

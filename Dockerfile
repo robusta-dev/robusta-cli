@@ -10,14 +10,16 @@ ENV PATH="/app/venv/bin:$PATH"
 
 WORKDIR /app
 
-RUN pip install poetry==1.8.2
+COPY .github/release-requirements.txt /tmp/release-requirements.txt
+RUN pip install --require-hashes --only-binary :all: -r /tmp/release-requirements.txt
 
-COPY pyproject.toml poetry.lock ./
+COPY pyproject.toml poetry.toml poetry.lock ./
 
+# --no-root: this stage has no source code to install.
 RUN python -m venv /app/venv && \
     . /app/venv/bin/activate && \
     poetry config virtualenvs.create false && \
-    poetry install --no-dev
+    poetry install --only main --no-root
 
 FROM python:3.12-slim
 

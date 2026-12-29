@@ -49,7 +49,7 @@ jobs:
     - name: Prepare pypi dist
       run: |
         poetry config virtualenvs.create false
-        poetry install --no-dev
+        poetry install --only main
         poetry build
         python3 scripts/check_package_files.py dist/*
 
