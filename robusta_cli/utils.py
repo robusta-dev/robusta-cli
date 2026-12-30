@@ -130,6 +130,7 @@ def get_runner_pod(namespace: Optional[str]) -> str:
         f'--selector="robustaComponent=runner" '
         f"--field-selector=status.phase==Running "
         f"--no-headers "
+        f"--sort-by=.metadata.creationTimestamp "
         f'-o custom-columns=":metadata.name"',
         shell=True,
         text=True,
@@ -142,4 +143,5 @@ def get_runner_pod(namespace: Optional[str]) -> str:
             fg="red",
         )
 
-    return output
+    # During a rollout the old and new runner pods are both Running; the newest is the one that stays.
+    return output.rsplit("\n", 1)[-1]
