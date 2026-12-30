@@ -18,7 +18,7 @@ def namespace_to_kubectl(namespace: Optional[str]):
     if namespace is None:
         return ""
     else:
-        return f"-n {namespace}"
+        return f"-n {shlex.quote(namespace)}"
 
 
 def exec_in_robusta_runner(
@@ -115,7 +115,6 @@ def fetch_runner_logs(namespace: Optional[str], all_logs=False):
                 )
         except Exception:
             log_title("Cannot fetch logs. robusta-runner not found", color="red")
-            return
 
 
 def get_package_name(playbooks_dir: str) -> str:
@@ -131,6 +130,7 @@ def get_runner_pod(namespace: Optional[str]) -> str:
         f'--selector="robustaComponent=runner" '
         f"--field-selector=status.phase==Running "
         f"--no-headers "
+        f"--sort-by=.metadata.creationTimestamp "
         f'-o custom-columns=":metadata.name"',
         shell=True,
         text=True,
@@ -143,4 +143,5 @@ def get_runner_pod(namespace: Optional[str]) -> str:
             fg="red",
         )
 
-    return output
+    # During a rollout the old and new runner pods are both Running; the newest is the one that stays.
+    return output.rsplit("\n", 1)[-1]

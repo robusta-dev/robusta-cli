@@ -30,7 +30,7 @@ jobs:
 
     - name: Update package version
       run: |
-        sed -i "s/0.0.0/${RELEASE_VER}/g" robusta_cli/_version.py pyproject.toml
+        sed -i "s/\"0\.0\.0\"/\"${RELEASE_VER}\"/" robusta_cli/_version.py pyproject.toml
 
     - name: Set up Python
       uses: actions/setup-python@e9aba2c848f5ebd159c070c61ea2c4e2b122355e # v2.3.4
@@ -48,8 +48,6 @@ jobs:
 
     - name: Prepare pypi dist
       run: |
-        poetry config virtualenvs.create false
-        poetry install --no-dev
         poetry build
         python3 scripts/check_package_files.py dist/*
 
