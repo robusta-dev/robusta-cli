@@ -1,6 +1,5 @@
 import base64
 import json
-import os
 import subprocess
 import time
 import traceback
@@ -8,7 +7,6 @@ import uuid
 from enum import Enum
 from typing import Dict, List, Optional, Union
 
-import certifi
 import typer
 import yaml
 
@@ -31,26 +29,6 @@ from robusta_cli.simple_sink_config import RobustaSinkConfigWrapper, RobustaSink
 from robusta_cli.simple_sink_config import SlackSinkConfigWrapper, SlackSinkParams
 from robusta_cli.demo_alert import create_demo_alert, AlertManagerException
 
-ADDITIONAL_CERTIFICATE: str = os.environ.get("CERTIFICATE", "")
-
-
-def cert_already_exists(new_cert: bytes) -> bool:
-    with open(certifi.where(), "r") as outfile:
-        return str(new_cert, "utf-8") in outfile.read()
-
-
-def add_custom_certificate(custom_ca: str):
-    if custom_ca:
-        new_cert = base64.b64decode(custom_ca)
-        if not cert_already_exists(new_cert):
-            with open(certifi.where(), "ab") as outfile:
-                outfile.write(base64.b64decode(custom_ca))
-                return True
-        else:
-            typer.secho("using custom certificate", fg="green")
-
-    return False
-
 
 # Printed at import, so it also comes first for --help and usage errors.
 typer.secho(
@@ -58,9 +36,6 @@ typer.secho(
     fg="yellow",
     err=True,
 )
-
-if add_custom_certificate(ADDITIONAL_CERTIFICATE):
-    typer.secho("using custom certificate", fg="green")
 
 app = typer.Typer(add_completion=False)
 app.add_typer(playbooks_commands, name="playbooks", help="Playbooks commands menu")
@@ -286,8 +261,7 @@ def gen_config(
         enable_platform_playbooks = True
 
     slack_feedback_heads_up_message: Optional[str] = None
-    # When using custom certificates we do not want to add the extra slack message.
-    if slack_integration_configured and not ADDITIONAL_CERTIFICATE:
+    if slack_integration_configured:
         try:
             slack_feedback_heads_up_message = SlackFeedbackMessagesSender(
                 slack_api_key, slack_channel, account_id, debug

@@ -27,7 +27,6 @@ pydantic = "^1.10.27"  # >=1.10.27 fixes GHSA-jfv7-ghgv-gx4x, GHSA-49g6-96jj-f7r
 slack-sdk = "^3"
 pyjwt = "^2.15.0"  # >=2.15.0 fixes GHSA-42vr-xj54-vc7v and GHSA-x33g-cr3x-6449
 requests = "^2.33.0"
-certifi = ">=2026.10.19"  # >=2026.10.19 fixes GHSA-6q48-6c7w-9gw2 and keeps the unaffected emSign roots that 2026.10.18 removed
 types-toml = "^0.10.2"
 toml = "^0.10.2"
 hikaru-model-28 = "^1.1.0"
@@ -36,6 +35,7 @@ urllib3 = ">=2.8.1"  # >=2.8.1 fixes GHSA-rhw4-jf8v-p749, GHSA-8qhf-47q9-4g2j an
 click = "8.1.8"
 # Not imported by this package. pip install -U leaves an installed dependency
 # as it is while it satisfies the requirement, so these set its lowest version.
+certifi = ">=2026.10.19"  # >=2026.10.19 fixes GHSA-6q48-6c7w-9gw2 and keeps the unaffected emSign roots that 2026.10.18 removed
 google-auth = ">=2.49.1"  # >=2.49.1 does not depend on rsa, so installs do not pull it in
 idna = ">=3.15"  # >=3.15 fixes GHSA-65pc-fj4g-8rjx
 markdown-it-py = ">=2.2.0"  # >=2.2.0 fixes GHSA-jrwr-5x3p-hvc3 and GHSA-vrjv-mxr7-vjf8
