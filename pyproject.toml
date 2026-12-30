@@ -4,28 +4,42 @@ version = "0.0.0"
 description = ""
 authors = ["Natan Yellin <aantn@users.noreply.github.com>"]
 readme = "README.md"
+classifiers = [
+    "Development Status :: 7 - Inactive",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 
 [tool.poetry.scripts]
 robusta = "robusta_cli.main:app"
 
 [tool.poetry.dependencies]
-python = "^3.10, <3.13"
+python = ">=3.10"
 typer = "^0.12.3"
 pyyaml = "^6.0.1"
 click-spinner = "^0.1.10"
-cryptography = {version = "48.0.1", python = ">=3.9.2,<3.13"}  # 48.0.1 fixes GHSA-537c-gmf6-5ccf (High)
+cryptography = ">=50.0.0"  # >=50.0.0 fixes GHSA-g6cj-pr64-35w5
 dpath = "^2.0.5"
-pydantic = "^1.0"
+pydantic = "^1.10.17"  # >=1.10.13 fixes CVE-2024-3772; >=1.10.17 runs on Python 3.13
 slack-sdk = "^3"
-pyjwt = "^2.13.0"  # >=2.13.0 fixes CVE-2026-48526 (High)
+pyjwt = "^2.15.0"  # >=2.15.0 fixes the advisories published for earlier releases
 requests = "^2.33.0"
-certifi = "2024.7.4"
+certifi = ">=2026.10.19"  # >=2026.10.19 fixes GHSA-6q48-6c7w-9gw2
 types-toml = "^0.10.2"
 toml = "^0.10.2"
 hikaru-model-28 = "^1.1.0"
 kubernetes = "^29"
-urllib3 = ">=2.7.0"
+urllib3 = ">=2.8.0"
 click = "8.1.8"
+# Not imported by this package. pip install -U leaves an installed dependency
+# as it is while it satisfies the requirement, so these set its lowest version.
+google-auth = ">=2.49.1"  # 2.49.1 stopped depending on rsa
+idna = ">=3.15"
+markdown-it-py = ">=2.2.0"
+oauthlib = ">=4.0.1"
+pyasn1 = ">=0.6.5"
+pygments = ">=2.20.0"
 
 
 [build-system]

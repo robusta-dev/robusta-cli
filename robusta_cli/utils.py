@@ -115,7 +115,6 @@ def fetch_runner_logs(namespace: Optional[str], all_logs=False):
                 )
         except Exception:
             log_title("Cannot fetch logs. robusta-runner not found", color="red")
-            return
 
 
 def get_package_name(playbooks_dir: str) -> str:

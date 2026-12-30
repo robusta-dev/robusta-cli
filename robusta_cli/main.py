@@ -52,6 +52,13 @@ def add_custom_certificate(custom_ca: str):
     return False
 
 
+# Printed at import, so it also comes first for --help and usage errors.
+typer.secho(
+    "The robusta command-line tool is retired and no longer maintained. See https://docs.robusta.dev/master/",
+    fg="yellow",
+    err=True,
+)
+
 if add_custom_certificate(ADDITIONAL_CERTIFICATE):
     typer.secho("using custom certificate", fg="green")
 
