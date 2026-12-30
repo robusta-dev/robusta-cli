@@ -25,7 +25,7 @@ cryptography = ">=50.0.0"  # >=50.0.0 fixes GHSA-g6cj-pr64-35w5
 dpath = "^2.0.5"
 pydantic = "^1.10.27"  # >=1.10.27 fixes GHSA-jfv7-ghgv-gx4x, GHSA-49g6-96jj-f7r9 and GHSA-r49w-vh47-r4hf
 slack-sdk = "^3"
-pyjwt = "^2.15.0"  # >=2.15.0 fixes the advisories published for earlier releases
+pyjwt = "^2.15.0"  # >=2.15.0 fixes GHSA-42vr-xj54-vc7v and GHSA-x33g-cr3x-6449
 requests = "^2.33.0"
 certifi = ">=2026.10.19"  # >=2026.10.19 fixes GHSA-6q48-6c7w-9gw2
 types-toml = "^0.10.2"
@@ -36,12 +36,12 @@ urllib3 = ">=2.8.1"  # >=2.8.1 fixes GHSA-rhw4-jf8v-p749, GHSA-8qhf-47q9-4g2j, G
 click = "8.1.8"
 # Not imported by this package. pip install -U leaves an installed dependency
 # as it is while it satisfies the requirement, so these set its lowest version.
-google-auth = ">=2.49.1"  # 2.49.1 stopped depending on rsa
-idna = ">=3.15"
-markdown-it-py = ">=2.2.0"
-oauthlib = ">=4.0.1"
-pyasn1 = ">=0.6.5"
-pygments = ">=2.20.0"
+google-auth = ">=2.49.1"  # >=2.49.1 does not depend on rsa, so installs do not pull it in
+idna = ">=3.15"  # >=3.15 fixes GHSA-65pc-fj4g-8rjx
+markdown-it-py = ">=2.2.0"  # >=2.2.0 fixes GHSA-jrwr-5x3p-hvc3 and GHSA-vrjv-mxr7-vjf8
+oauthlib = ">=4.0.1"  # >=4.0.1 fixes GHSA-3jp2-3mrg-2vxc
+pyasn1 = ">=0.6.5"  # >=0.6.5 fixes GHSA-2qm8-x737-gmw5, GHSA-mm57-4v3p-rchx, GHSA-9m75-vc3g-4x39 and GHSA-fm9c-5rcf-2q5p
+pygments = ">=2.20.0"  # >=2.20.0 fixes GHSA-5239-wwwm-4pmq
 
 
 [build-system]
