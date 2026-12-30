@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import time
 import traceback
-from typing import Dict, List, Optional
+from typing import Dict
 
 import click
 import click_spinner
@@ -14,7 +14,6 @@ import yaml
 
 from robusta_cli.utils import (
     PLAYBOOKS_DIR,
-    _build_exec_command,
     exec_in_robusta_runner,
     fetch_runner_logs,
     get_package_name,
@@ -310,58 +309,6 @@ def _post_in_runner_pod(namespace: str, api_path: str, req_body: Dict, req_name:
             dry_run=dry_run,
         )
         typer.echo("\n")
-
-
-@app.command()
-def trigger(
-    action_name: str,
-    param: Optional[List[str]] = typer.Argument(
-        None,
-        help="data to send to action (can be used multiple times)",
-        metavar="key=value",
-    ),
-    namespace: str = typer.Option(
-        None,
-        help="Robusta namespace",
-    ),
-    dry_run: bool = typer.Option(
-        False,
-        help="Don't actually run the trigger, just print a command that can be used to trigger",
-    ),
-):
-    """trigger a manually run playbook"""
-    log_title("Triggering action...")
-    action_params = {}
-    for p in param:
-        (key, val) = p.split("=")
-        action_params[key] = val
-    # action_params = " ".join([f"-F '{p}'" for p in param])
-    req_body = {"action_name": action_name, "action_params": action_params}
-
-    cmd = (
-        f"curl -X POST http://localhost:5000/api/trigger "
-        f"-H 'Content-Type: application/json' "
-        f"-d '{json.dumps(req_body)}'"
-    )
-
-    if dry_run:
-        typer.echo("For a local runner:")
-        typer.echo(cmd)
-        typer.echo("For your cluster:")
-        typer.echo(" ".join(_build_exec_command(cmd, namespace)))
-        return
-
-    with fetch_runner_logs(namespace=namespace):
-        exec_in_robusta_runner(
-            cmd,
-            namespace=namespace,
-            tries=3,
-            error_msg=f"Cannot trigger playbook - usually this means Robusta just started. Will try again",
-            dry_run=False,  # dry_run handled separately above
-        )
-        typer.echo("\n")
-
-    log_title("Done!")
 
 
 @app.command()
