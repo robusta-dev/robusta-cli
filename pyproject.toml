@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "robusta-cli"
 version = "0.0.0"
-description = "Retired command-line tool for Robusta, no longer maintained. See https://docs.robusta.dev/master/"
+description = "The robusta command-line tool is retired and no longer maintained. See https://docs.robusta.dev/master/"
 authors = ["Natan Yellin <aantn@users.noreply.github.com>"]
 readme = "README.md"
 # Poetry 1.8.2 derives the Python classifiers up to 3.12 from `python`; the later
@@ -27,7 +27,7 @@ pydantic = "^1.10.27"  # >=1.10.27 fixes GHSA-jfv7-ghgv-gx4x, GHSA-49g6-96jj-f7r
 slack-sdk = "^3"
 pyjwt = "^2.15.0"  # >=2.15.0 fixes GHSA-42vr-xj54-vc7v and GHSA-x33g-cr3x-6449
 requests = "^2.33.0"
-certifi = ">=2026.10.19"  # 2026.10.18 fixes GHSA-6q48-6c7w-9gw2 but drops the emSign roots, which 2026.10.19 restores
+certifi = ">=2026.10.19"  # >=2026.10.19 fixes GHSA-6q48-6c7w-9gw2 and keeps the unaffected emSign roots that 2026.10.18 removed
 types-toml = "^0.10.2"
 toml = "^0.10.2"
 hikaru-model-28 = "^1.1.0"
