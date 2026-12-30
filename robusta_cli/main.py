@@ -1,5 +1,6 @@
 import base64
 import json
+import shlex
 import subprocess
 import time
 import traceback
@@ -400,9 +401,9 @@ def logs(
 ):
     """Fetch Robusta runner logs"""
     stream = "-f" if f else ""
-    since = f"--since={since}" if since else ""
+    since = f"--since={shlex.quote(since)}" if since else ""
     tail = f"--tail={tail}" if tail else ""
-    context = f"--context={context}" if context else ""
+    context = f"--context={shlex.quote(context)}" if context else ""
     resource_name = resource_name if resource_name else get_runner_pod(namespace)
 
     if not resource_name:
@@ -410,7 +411,7 @@ def logs(
 
     try:
         subprocess.check_call(
-            f"kubectl logs {stream} {namespace_to_kubectl(namespace)} {resource_name} -c runner {since} {tail} {context}",
+            f"kubectl logs {stream} {namespace_to_kubectl(namespace)} {shlex.quote(resource_name)} -c runner {since} {tail} {context}",
             shell=True,
         )
     except Exception:

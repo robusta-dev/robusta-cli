@@ -18,7 +18,7 @@ def namespace_to_kubectl(namespace: Optional[str]):
     if namespace is None:
         return ""
     else:
-        return f"-n {namespace}"
+        return f"-n {shlex.quote(namespace)}"
 
 
 def exec_in_robusta_runner(

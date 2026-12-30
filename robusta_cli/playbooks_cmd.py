@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import shlex
 import subprocess
 import tempfile
 import time
@@ -87,8 +88,8 @@ def push(
             return
 
         subprocess.check_call(
-            f"kubectl cp {namespace_to_kubectl(namespace)} {abs_path} "
-            f"{runner_pod}:{PLAYBOOKS_MOUNT_LOCATION}/{dir_name} -c runner",
+            f"kubectl cp {namespace_to_kubectl(namespace)} {shlex.quote(abs_path)} "
+            f"{runner_pod}:{PLAYBOOKS_MOUNT_LOCATION}/{shlex.quote(dir_name)} -c runner",
             shell=True,
         )
         time.sleep(5)  # wait five seconds for the runner to actually reload the playbooks
@@ -111,7 +112,7 @@ def configure(
     with fetch_runner_logs(namespace):
         subprocess.check_call(
             f"kubectl create secret generic {namespace_to_kubectl(namespace)} {CONFIG_SECRET_NAME} "
-            f"--from-file active_playbooks.yaml={config_file} --type=Opaque -o yaml --dry-run | kubectl apply -f -",
+            f"--from-file active_playbooks.yaml={shlex.quote(config_file)} --type=Opaque -o yaml --dry-run | kubectl apply -f -",
             shell=True,
         )
         subprocess.check_call(
@@ -159,7 +160,7 @@ def pull(
 
         subprocess.check_call(
             f"kubectl cp {namespace_to_kubectl(namespace)} "
-            f"{runner_pod}:{PLAYBOOKS_MOUNT_LOCATION}/ -c runner {playbooks_directory}",
+            f"{runner_pod}:{PLAYBOOKS_MOUNT_LOCATION}/ -c runner {shlex.quote(playbooks_directory)}",
             shell=True,
         )
     except Exception:
@@ -226,7 +227,7 @@ def delete(
         path_to_delete = os.path.join(PLAYBOOKS_MOUNT_LOCATION, playbooks_directory)
         subprocess.check_call(
             f"kubectl exec -it {namespace_to_kubectl(namespace)} {runner_pod} -c runner "
-            f"-- bash -c 'rm -rf {path_to_delete}'",
+            f"-- bash -c {shlex.quote(shlex.join(['rm', '-rf', path_to_delete]))}",
             shell=True,
         )
 
