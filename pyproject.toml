@@ -4,6 +4,8 @@ version = "0.0.0"
 description = ""
 authors = ["Natan Yellin <aantn@users.noreply.github.com>"]
 readme = "README.md"
+# Poetry 1.8.2 derives the Python classifiers up to 3.12 from `python`; the later
+# ones are listed by hand.
 classifiers = [
     "Development Status :: 7 - Inactive",
     "Programming Language :: Python :: 3.13",
@@ -21,7 +23,7 @@ pyyaml = "^6.0.1"
 click-spinner = "^0.1.10"
 cryptography = ">=50.0.0"  # >=50.0.0 fixes GHSA-g6cj-pr64-35w5
 dpath = "^2.0.5"
-pydantic = "^1.10.17"  # >=1.10.13 fixes CVE-2024-3772; >=1.10.17 runs on Python 3.13
+pydantic = "^1.10.27"  # >=1.10.27 fixes GHSA-jfv7-ghgv-gx4x, GHSA-49g6-96jj-f7r9 and GHSA-r49w-vh47-r4hf
 slack-sdk = "^3"
 pyjwt = "^2.15.0"  # >=2.15.0 fixes the advisories published for earlier releases
 requests = "^2.33.0"
@@ -30,7 +32,7 @@ types-toml = "^0.10.2"
 toml = "^0.10.2"
 hikaru-model-28 = "^1.1.0"
 kubernetes = "^29"
-urllib3 = ">=2.8.0"
+urllib3 = ">=2.8.1"  # >=2.8.1 fixes GHSA-rhw4-jf8v-p749, GHSA-8qhf-47q9-4g2j, GHSA-3964-798m-7ccq and GHSA-c576-wqhc-7pm8
 click = "8.1.8"
 # Not imported by this package. pip install -U leaves an installed dependency
 # as it is while it satisfies the requirement, so these set its lowest version.
